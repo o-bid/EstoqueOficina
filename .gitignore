@@ -1,0 +1,23 @@
+# Java / Maven
+target/
+*.class
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Environment and secrets
+.env
+.env.example
+.env.*.local
+
+# Angular / Node
+node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/out-tsc/
+
+# OS
+.DS_Store
+Thumbs.db
