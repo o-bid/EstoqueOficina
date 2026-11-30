@@ -6,7 +6,7 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "movimentacoes_estoque", indexes = {
-        @Index(name = "idx_mov_produto_data", columnList = "produto_id,data_hora")
+        @Index(name = "idx_mov_produto_data", columnList = "produto_id,dataHora")
 })
 @Getter @Setter @NoArgsConstructor
 public class MovimentacaoEstoque {
