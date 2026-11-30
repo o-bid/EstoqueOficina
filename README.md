@@ -1,114 +1,189 @@
-# Estoque RealCar - Sistema de Gestão de Estoque
+# Estoque RealCar — Sistema de Gestão de Estoque
 
-Sistema web para gerenciamento de produtos com importação de dados via Excel (XLSX).
+Sistema web para gerenciamento de produtos, com cadastro, consulta, atualização, exclusão e importação de dados por planilhas Excel (XLSX).
+
+O projeto está em evolução para se tornar uma plataforma de gestão de oficina mecânica, utilizando Angular no Front-end e Java Spring Boot no Back-end.
 
 ## Funcionalidades
 
-- ✅ Importar produtos de arquivo Excel (.xlsx)
-- ✅ Visualizar preview antes de importar
-- ✅ CRUD completo de produtos
-- ✅ Buscar e filtrar produtos
-- ✅ Filtro de baixo estoque
-- ✅ Paginação de resultados
-- ✅ Interface web responsiva
+- [x] Importação de produtos por arquivos Excel (.xlsx).
+- [x] Visualização de prévia antes da importação.
+- [x] CRUD completo de produtos.
+- [x] Busca e filtros de produtos.
+- [x] Filtro de produtos com baixo estoque.
+- [x] Paginação de resultados.
+- [x] Interface web responsiva.
+- [x] Validação dos dados importados.
+- [ ] Histórico de importações.
+- [ ] Exportação de produtos para Excel.
+- [ ] Dashboard com indicadores.
 
 ## Arquitetura
 
-### Backend - Java Spring Boot
+### Backend — Java Spring Boot
 
-#### Camadas:
-- **Controller**: `ProdutoController` - Endpoints REST
-- **Service**: `ProdutoService`, `ExcelImportService` - Lógica de negócio
-- **Repository**: `ProdutoRepository` - Acesso a dados
-- **Entity**: `Produto` - Modelo de dados
-- **DTO**: `ProdutoRequestDTO`, `ProdutoResponseDTO` - Transfer Objects
+O backend utiliza uma arquitetura em camadas:
 
-#### Tecnologias:
+| Camada | Responsabilidade |
+|---|---|
+| Controller | Exposição dos endpoints REST |
+| Service | Regras de negócio e processamento |
+| Repository | Acesso e persistência de dados |
+| Entity | Representação das entidades |
+| DTO | Transferência e validação de dados |
+
+**Principais classes:**
+
+- `ProdutoController`: endpoints REST.
+- `ProdutoService`: regras de negócio dos produtos.
+- `ExcelImportService`: processamento de planilhas.
+- `ProdutoRepository`: acesso aos dados.
+- `Produto`: entidade de produto.
+- `ProdutoRequestDTO`: dados recebidos nas requisições.
+- `ProdutoResponseDTO`: dados retornados pela API.
+
+### Tecnologias do Backend
+
+- Java 17+
 - Spring Boot 3.1.5
 - Spring Data JPA
 - H2 Database
-- Apache POI 5.2.3 (leitura de Excel)
+- Apache POI 5.2.3
 - Jakarta Validation
 - Lombok
+- Maven
 
 ### Frontend
 
-- HTML5 + Tailwind CSS
-- JavaScript vanilla
-- Responsive design
-- Font Awesome icons
+**Implementação original:**
+- HTML5
+- Tailwind CSS
+- JavaScript
+- Font Awesome
+
+**Evolução arquitetural:**
+- Angular
+- TypeScript
+- Angular Router
+- Angular HttpClient
+- RxJS
+
+O Front-end Angular está sendo desenvolvido em `frontend/`.
 
 ## Requisitos
 
-- Java 17+
-- Maven 3.6+
-- Navegador moderno
+- Java 17 ou superior.
+- Maven 3.6 ou superior.
+- Node.js 22 para o Front-end Angular.
+- npm.
+- Navegador moderno.
 
-## Instalação e Execução
+## Instalação e execução
 
-### 1. Clonar ou acessar o repositório
+### 1. Backend
+
+Acesse a pasta do projeto:
+
 ```bash
-cd realcar
+cd RealEstoqueJunho2026
 ```
 
-### 2. Instalar dependências Maven
+Instale as dependências e compile:
+
 ```bash
 mvn clean install
 ```
 
-### 3. Executar a aplicação
+Execute a aplicação:
+
 ```bash
 mvn spring-boot:run
 ```
 
-ou
+Alternativamente, gere o pacote:
 
 ```bash
 mvn clean package
+```
+
+Execute o JAR:
+
+```bash
 java -jar target/realcar-1.0-SNAPSHOT.jar
 ```
 
-### 4. Acessar a aplicação
-Abra seu navegador e acesse:
+O backend estará disponível em:
+
+`http://localhost:8080`
+
+### 2. Frontend Angular
+
+Acesse a pasta:
+
+```bash
+cd frontend
 ```
-http://localhost:8080
+
+Instale as dependências:
+
+```bash
+npm install
 ```
 
-## Como Importar Produtos via Excel
+Inicie o servidor de desenvolvimento:
 
-### Formato do Arquivo Excel
+```bash
+npm start
+```
 
-O arquivo deve estar no formato `.xlsx` com a seguinte estrutura:
+O Front-end estará disponível em:
+
+`http://localhost:4200`
+
+> A integração entre os módulos Angular e os endpoints do Spring Boot está sendo implementada progressivamente.
+
+## Importação de produtos via Excel
+
+### Formato da planilha
+
+O arquivo deve possuir extensão `.xlsx` e seguir esta estrutura:
 
 | Nome | Quantidade | Preço |
-|------|-----------|-------|
+|---|---:|---:|
 | Notebook Dell | 15 | 4299.99 |
 | Mouse Wireless | 42 | 129.90 |
 | Teclado RGB | 8 | 349.90 |
 
-**Requisitos:**
-- Primeira linha: cabeçalho (será ignorada)
-- Coluna A: Nome do produto (texto)
-- Coluna B: Quantidade (número inteiro)
-- Coluna C: Preço (número decimal)
+**Regras da planilha:**
 
-### Passos para Importar
+- A primeira linha deve conter os cabeçalhos.
+- Coluna A: nome do produto.
+- Coluna B: quantidade em número inteiro.
+- Coluna C: preço em número decimal.
 
-1. **Na interface web**, localize a seção "Importar Planilha Excel"
-2. **Selecione o arquivo** .xlsx com os dados
-3. **Clique em "Importar"**
-4. **Revise o preview** dos produtos a serem importados
-5. **Confirme a importação**
-6. Os produtos serão salvos automaticamente no banco de dados
+### Processo de importação
+
+1. Acesse a seção de importação de planilhas.
+2. Selecione um arquivo `.xlsx`.
+3. Solicite a visualização dos dados.
+4. Confira a prévia dos produtos.
+5. Confirme a importação.
+6. Os produtos serão processados e salvos no banco de dados.
 
 ## Endpoints da API
 
 ### Produtos
 
-#### GET `/produtos`
-Lista todos os produtos
+| Método | Endpoint | Descrição |
+|---|---|---|
+| GET | `/produtos` | Lista os produtos |
+| GET | `/produtos/{id}` | Busca um produto |
+| POST | `/produtos` | Cadastra um produto |
+| PUT | `/produtos/{id}` | Atualiza um produto |
+| DELETE | `/produtos/{id}` | Exclui um produto |
 
-**Response:**
+### Exemplo de resposta — GET `/produtos`
+
 ```json
 [
   {
@@ -120,13 +195,8 @@ Lista todos os produtos
 ]
 ```
 
-#### GET `/produtos/{id}`
-Busca um produto específico
+### Exemplo de requisição — POST `/produtos`
 
-#### POST `/produtos`
-Cria um novo produto
-
-**Request:**
 ```json
 {
   "nome": "Novo Produto",
@@ -135,36 +205,27 @@ Cria um novo produto
 }
 ```
 
-#### PUT `/produtos/{id}`
-Atualiza um produto existente
-
-#### DELETE `/produtos/{id}`
-Deleta um produto
-
 ### Importação
 
-#### POST `/produtos/importar/visualizar`
-Visualiza produtos antes de importar
+| Método | Endpoint | Descrição |
+|---|---|---|
+| POST | `/produtos/importar/visualizar` | Visualiza os produtos da planilha |
+| POST | `/produtos/importar` | Importa e salva os produtos |
 
-**Request (multipart/form-data):**
-- `file`: arquivo Excel
+Ambos recebem um arquivo através de `multipart/form-data`, utilizando o campo `file`.
 
-**Response:**
+### Exemplo de resposta — Visualização
+
 ```json
 {
   "total": 5,
   "mensagem": "Produtos prontos para importar",
-  "produtos": [...]
+  "produtos": []
 }
 ```
 
-#### POST `/produtos/importar`
-Importa e salva produtos no banco de dados
+### Exemplo de resposta — Importação
 
-**Request (multipart/form-data):**
-- `file`: arquivo Excel
-
-**Response:**
 ```json
 {
   "sucesso": true,
@@ -173,98 +234,106 @@ Importa e salva produtos no banco de dados
 }
 ```
 
-## Estrutura de Pastas
+## Estrutura do projeto
 
-```
-realcar/
+```text
+RealEstoqueJunho2026/
 ├── src/
 │   ├── main/
 │   │   ├── java/com/estoque/realcar/
 │   │   │   ├── controller/
-│   │   │   │   ├── ProdutoController.java
-│   │   │   │   └── ViewController.java
 │   │   │   ├── service/
-│   │   │   │   ├── ProdutoService.java
-│   │   │   │   ├── ExcelImportService.java
-│   │   │   │   └── Produto.java
 │   │   │   ├── dto/
-│   │   │   │   ├── ProdutoRequestDTO.java
-│   │   │   │   └── ProdutoResponseDTO.java
 │   │   │   ├── repository/
-│   │   │   │   └── ProdutoRepository.java
+│   │   │   ├── entity/
 │   │   │   └── Main.java
 │   │   └── resources/
 │   │       ├── templates/
-│   │       │   └── index.html
 │   │       ├── static/
-│   │       │   ├── script.js
-│   │       │   └── style.css
 │   │       └── application.properties
 │   └── test/
+├── frontend/
+│   ├── src/
+│   ├── angular.json
+│   ├── package.json
+│   └── tsconfig.json
 ├── pom.xml
 ├── produtos_exemplo.xlsx
+├── IMPLEMENTACAO_ETAPA_1.md
+├── IMPLEMENTACAO_ETAPA_2.md
 └── README.md
 ```
 
-## Tratamento de Erros
+> A estrutura apresentada representa a organização lógica do projeto. Os diretórios e arquivos podem variar conforme a evolução da implementação.
 
-O sistema valida:
-- ✅ Arquivo vazio
-- ✅ Formato de arquivo inválido
-- ✅ Dados faltantes ou inválidos
-- ✅ Valores numéricos incorretos
-- ✅ Linhas vazias na planilha
+## Tratamento de erros
 
-## Características do ExcelImportService
+O processamento das planilhas contempla validações para:
 
-### Métodos Principais
+- Arquivos vazios.
+- Formatos inválidos.
+- Dados ausentes.
+- Valores numéricos incorretos.
+- Linhas vazias.
+- Diferentes formatos de valores numéricos.
 
-- **importarDePlanilha()**: Lê arquivo e retorna lista de produtos
-- **importarESalvar()**: Importa e salva no banco de dados
-- **getCellStringValue()**: Extrai texto de célula (suporta múltiplos tipos)
-- **getCellIntValue()**: Extrai inteiro de célula
-- **getCellDoubleValue()**: Extrai decimal de célula
-- **isRowEmpty()**: Verifica se linha está vazia
-- **isExcelFile()**: Valida extensão do arquivo
+## ExcelImportService
 
-### Suporte a Diferentes Formatos
+### Principais métodos
 
-O serviço suporta valores em diferentes formatos:
-- Números como números (padrão)
-- Números como texto
-- Decimais com vírgula ou ponto
-- Valores vazios ou nulos
+| Método | Responsabilidade |
+|---|---|
+| `importarDePlanilha()` | Lê a planilha e retorna os produtos |
+| `importarESalvar()` | Processa e persiste os produtos |
+| `getCellStringValue()` | Extrai valores textuais |
+| `getCellIntValue()` | Extrai valores inteiros |
+| `getCellDoubleValue()` | Extrai valores decimais |
+| `isRowEmpty()` | Verifica se uma linha está vazia |
+| `isExcelFile()` | Valida o arquivo Excel |
+
+O serviço também contempla diferentes representações de valores, como números armazenados como texto e decimais com vírgula ou ponto.
 
 ## Desenvolvimento
 
-### Adicionar Novas Validações
+### Adicionar validações
 
-Edit `ExcelImportService.java` - Método `extrairProdutoDaLinha()`
+As regras de validação da importação podem ser implementadas no método `extrairProdutoDaLinha()`, em `ExcelImportService.java`.
 
-### Customizar Colunas
+### Customizar as colunas
 
-Edit `ExcelImportService.java` - Método `extrairProdutoDaLinha()`
+Para alterar as colunas utilizadas na importação:
 
-Altere os índices das colunas:
 ```java
-Cell nomeCell = row.getCell(0);      // Coluna A
-Cell quantidadeCell = row.getCell(1); // Coluna B
-Cell precoCell = row.getCell(2);     // Coluna C
+Cell nomeCell = row.getCell(0);
+Cell quantidadeCell = row.getCell(1);
+Cell precoCell = row.getCell(2);
 ```
 
-## Exemplo de Uso com cURL
+## Exemplos de uso com cURL
+
+### Visualizar importação
 
 ```bash
-# Visualizar importação
-curl -F "file=@produtos.xlsx" http://localhost:8080/produtos/importar/visualizar
+curl -F "file=@produtos.xlsx" \
+  http://localhost:8080/produtos/importar/visualizar
+```
 
-# Realizar importação
-curl -F "file=@produtos.xlsx" http://localhost:8080/produtos/importar
+### Importar produtos
 
-# Listar produtos
+```bash
+curl -F "file=@produtos.xlsx" \
+  http://localhost:8080/produtos/importar
+```
+
+### Listar produtos
+
+```bash
 curl http://localhost:8080/produtos
+```
 
-# Criar produto
+### Cadastrar produto
+
+```bash
 curl -X POST http://localhost:8080/produtos \
   -H "Content-Type: application/json" \
   -d '{"nome":"Novo","quantidade":5,"preco":99.90}'
@@ -272,69 +341,88 @@ curl -X POST http://localhost:8080/produtos \
 
 ## Configurações
 
-### Arquivo application.properties
+As configurações do backend estão em:
 
-- `server.port=8080`: Porta da aplicação
-- `spring.jpa.hibernate.ddl-auto=create-drop`: Cria/recria tabelas ao iniciar
-- `spring.servlet.multipart.max-file-size=10MB`: Tamanho máximo de upload
+`src/main/resources/application.properties`
 
-Customize conforme necessário em `src/main/resources/application.properties`
+Exemplos:
 
-## Troubleshooting
+```properties
+server.port=8080
+spring.jpa.hibernate.ddl-auto=create-drop
+spring.servlet.multipart.max-file-size=10MB
+```
+
+**Atenção:** `create-drop` recria as tabelas durante a inicialização e as remove ao encerrar a aplicação. Para ambientes com dados persistentes, utilize uma estratégia de migração e configuração adequada.
+
+## Solução de problemas
 
 ### Erro ao importar Excel
-- Verifique se o arquivo está no formato .xlsx
-- Confirme que as colunas estão na ordem correta
-- Valide os dados numéricos
 
-### Porta 8080 já em uso
-```bash
-# Alterative no application.properties
+- Confira se o arquivo possui extensão `.xlsx`.
+- Verifique a ordem das colunas.
+- Confira os valores numéricos.
+- Verifique o tamanho do arquivo.
+
+### Porta 8080 ocupada
+
+Altere a configuração:
+
+```properties
 server.port=8081
 ```
 
-### Banco de dados não inicializa
-- Verify Java 17+ está instalado
-- Limpe e rebuild: `mvn clean install`
+### Problemas com o banco de dados
 
-## Próximas Melhorias
+- Verifique a instalação do Java.
+- Confira a configuração do banco.
+- Execute `mvn clean install`.
+- Consulte os logs do Spring Boot.
 
-- [ ] Suporte para múltiplas abas do Excel
-- [ ] Importação assíncrona para grandes arquivos
-- [ ] Exportar dados para Excel
-- [ ] Validação customizável por tipo de produto
-- [ ] Histórico de importações
-- [ ] Rollback de importação com erros
-- [ ] Dashboard com gráficos
-- [ ] Autenticação e autorização
-- [ ] Auditoria de alterações
+### Problemas com o Front-end
 
-## Licença
+- Verifique a versão do Node.js.
+- Confira as dependências do `package.json`.
+- Execute `npm install`.
+- Verifique a configuração do `angular.json`.
+- Execute `npm start`.
 
-MIT License
+## Próximas melhorias
 
-## Suporte
-
-Para dúvidas ou problemas, abra uma issue ou entre em contato.
+- [ ] Suporte a múltiplas abas do Excel.
+- [ ] Importação assíncrona de grandes arquivos.
+- [ ] Exportação de dados para Excel.
+- [ ] Validações customizáveis.
+- [ ] Histórico de importações.
+- [ ] Rollback de importações.
+- [ ] Dashboard com gráficos.
+- [ ] Autenticação e autorização.
+- [ ] Auditoria de alterações.
+- [ ] Testes automatizados.
+- [ ] Integração completa entre Angular e Spring Boot.
+- [ ] Containerização com Docker Compose.
 
 ## Evolução para gestão de oficina
 
-O projeto está sendo evoluído para uma aplicação de gestão de oficina mecânica com frontend Angular e backend Spring Boot. Consulte [`IMPLEMENTACAO_ETAPA_1.md`](IMPLEMENTACAO_ETAPA_1.md) para o escopo da fundação, configuração local e limitações ainda existentes.
+O projeto está evoluindo de um sistema de estoque para uma plataforma de gestão de oficina mecânica.
 
-### Frontend Angular
+A nova arquitetura utiliza:
 
-O frontend está em `frontend/`. Para desenvolvimento local, use Node.js 22 e execute:
+- **Frontend:** Angular e TypeScript.
+- **Backend:** Java e Spring Boot.
+- **Comunicação:** API REST.
+- **Persistência:** banco de dados relacional.
+- **Infraestrutura:** Docker e Docker Compose.
 
-```bash
-cd frontend
-npm install
-npm start
-```
+Consulte os documentos de implementação:
 
-A aplicação estará disponível em `http://localhost:4200`. A integração funcional com os endpoints será entregue por módulo.
+- [Implementação da Etapa 1](IMPLEMENTACAO_ETAPA_1.md).
+- [Implementação da Etapa 2 — Gestão de estoque](IMPLEMENTACAO_ETAPA_2.md).
 
+## Licença
 
-## Evolução do produto
+Este projeto está licenciado sob a licença MIT.
 
-- [Implementação da Etapa 1](IMPLEMENTACAO_ETAPA_1.md)
-- [Implementação da Etapa 2 — Gestão de estoque](IMPLEMENTACAO_ETAPA_2.md)
+## Suporte
+
+Para dúvidas, sugestões ou identificação de problemas, abra uma issue no repositório do projeto.
