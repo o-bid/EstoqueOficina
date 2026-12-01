@@ -1,4 +1,4 @@
-import { Component, inject, signal, effect } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink, Router } from '@angular/router';
@@ -32,7 +32,7 @@ import { Produto, ProdutoPage, ProdutoFiltro } from '../../core/models/produto.m
           </thead>
           <tbody>
             @for (p of produtos(); track p.id) {
-              <tr class="@(p.estoqueBaixo ? 'baixo-estoque' : '')">
+              <tr [class.baixo-estoque]="p.estoqueBaixo">
                 <td><code>{{ p.codigo }}</code></td><td>{{ p.descricao }}</td><td>{{ p.categoria || '-' }}</td><td>{{ p.unidade }}</td><td class="numeric">{{ p.quantidade }}</td><td class="numeric">{{ p.estoqueMinimo }}</td><td class="numeric">{{ p.valor | number:'1.2-2' }}</td>
                 <td class="status"><span class="badge" [class]="'badge-' + (p.estoqueBaixo ? 'danger' : p.ativo ? 'success' : 'warning')">{{ p.estoqueBaixo ? 'Estoque baixo' : p.ativo ? 'Ativo' : 'Inativo' }}</span></td>
                 <td class="actions"><button class="btn-icon" (click)="editar(p)" title="Editar">✏️</button><button class="btn-icon" (click)="movimentar(p)" title="Movimentar estoque">📦</button><button class="btn-icon btn-delete" (click)="excluir(p)" title="Excluir">🗑️</button></td>
@@ -91,21 +91,36 @@ export class ProdutoListComponent {
   filtro: ProdutoFiltro = { pagina: 0, tamanho: 10 };
   pageInfo = signal<{ number: number; totalPages: number }>({ number: 0, totalPages: 0 });
 
-  constructor() { effect(() => { this.carregar(); }); }
+  constructor() { this.carregar(); }
 
   carregar(): void {
     this.carregando.set(true);
     this.erro.set('');
+
     this.produtoService.pesquisar(this.filtro).subscribe({
       next: (page: ProdutoPage) => {
         this.produtos.set(page.content);
-        this.pageInfo.set({ number: page.number, totalPages: page.totalPages });
+        this.pageInfo.set({
+          number: page.number,
+          totalPages: page.totalPages
+        });
         this.carregando.set(false);
       },
-      error: () => { this.erro.set('Erro ao carregar produtos.'); this.carregando.set(false); }
+      error: (error) => {
+        console.error('Erro ao carregar estoque:', error);
+
+        this.erro.set(
+            error.status === 401
+                ? 'Sessão expirada. Faça login novamente.'
+                : error.status === 403
+                    ? 'Você não tem permissão para acessar o estoque.'
+                    : 'Erro ao carregar produtos. Verifique a conexão com o servidor.'
+        );
+
+        this.carregando.set(false);
+      }
     });
   }
-
   onFiltroChange(): void { this.filtro.pagina = 0; this.carregar(); }
   mudarPagina(pagina: number): void { this.filtro.pagina = pagina; this.carregar(); }
 

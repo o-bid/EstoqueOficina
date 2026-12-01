@@ -1,8 +1,9 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { DashboardService, DashboardStats } from '../../core/services/dashboard.service';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  standalone: true, imports: [],
+  standalone: true, imports: [RouterLink],
   template: `
     <header class="page-header">
       <div class="header-content">
