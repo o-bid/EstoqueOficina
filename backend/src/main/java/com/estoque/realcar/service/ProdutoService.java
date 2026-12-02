@@ -66,7 +66,7 @@ public class ProdutoService {
             produto.setValor(dto.getValor()); produto.setCategoria(dto.getCategoria());
             produto.setUnidade(dto.getUnidade() == null || dto.getUnidade().isBlank() ? "UN" : dto.getUnidade().trim().toUpperCase());
             produto.setEstoqueMinimo(dto.getEstoqueMinimo() == null ? 0 : dto.getEstoqueMinimo());
-            // A quantidade é deliberadamente alterada apenas pelo serviço de movimentação.
+            produto.setQuantidade(dto.getQuantidade() == null ? 0 : dto.getQuantidade());
             return toDTO(produtoRepository.save(produto));
         });
     }
